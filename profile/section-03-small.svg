@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="500" height="46" viewBox="0 0 500 46">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="500" height="56" viewBox="0 0 500 56">
 <title>03 / Contribuições em games</title>
 <style>
-text{font-family:"Segoe UI",Arial,sans-serif}
+text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
+text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
 .mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
 @media(prefers-reduced-motion:no-preference){
  @keyframes blink{50%{opacity:.18}}
- @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
- .cursor{animation:blink 1.45s ease-in-out infinite}
- .reveal{animation:appear .55s ease-out both}
+ .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.5" y="0.5" width="499" height="45" rx="10" fill="#11131b" stroke="#2a2e42" /><rect x="0" y="12" width="4" height="22" rx="2" fill="#b297ff" stroke="none" /><text x="17" y="28" font-size="15" fill="#b297ff" font-weight="700" class="mono" >03</text><text class="mono" x="53" y="28" font-size="16" font-weight="600"><tspan fill="#61e6a7">~</tspan><tspan fill="#43dff1">$ </tspan><tspan fill="#f1f3fc">ls games/</tspan><tspan class="cursor" fill="#b297ff"> ▌</tspan></text><text x="481" y="27" font-size="13" fill="#bfc4d8" font-weight="600" class="mono" text-anchor="end" letter-spacing="1.2">CONTRIBUIÇÕES EM GAMES</text>
+<rect x="0.75" y="0.75" width="498.5" height="54.5" rx="28" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/><circle cx="28" cy="28" r="21" fill="#eaf2ff" /><text x="28" y="34" font-size="16" fill="#0a58ff" font-weight="700" text-anchor="middle">03</text><text x="60" y="36" font-size="23" fill="#071a3a" font-weight="700" letter-spacing="-.65">Contribuições em games</text><text x="475" y="33" font-size="13" fill="#51627c" font-weight="500" class="mono" text-anchor="end">$ ls games/</text>
 </svg>

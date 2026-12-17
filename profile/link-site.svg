@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="130" height="34" viewBox="0 0 130 34">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="130" height="40" viewBox="0 0 130 40">
 <title>Portfólio</title>
 <style>
-text{font-family:"Segoe UI",Arial,sans-serif}
+text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
+text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
 .mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
 @media(prefers-reduced-motion:no-preference){
  @keyframes blink{50%{opacity:.18}}
- @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
- .cursor{animation:blink 1.45s ease-in-out infinite}
- .reveal{animation:appear .55s ease-out both}
+ .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.5" y="0.5" width="129" height="33" rx="5" fill="#b297ff" stroke="#b297ff" /><g transform="translate(10 6)" stroke="#100e1c" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/></g><text x="77.5" y="22" font-size="13" fill="#11131b" font-weight="700" class="mono" text-anchor="middle" letter-spacing=".65">PORTFÓLIO</text>
+<rect x="0.75" y="0.75" width="128.5" height="38.5" rx="20" fill="#0a58ff" stroke="#cbdaf4" stroke-width="1.5"/><g transform="translate(12 9)" stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/></g><text x="77.5" y="25" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">Portfólio</text>
 </svg>

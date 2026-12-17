@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 700px)" srcset="profile/cover-small.svg"><img src="profile/cover.svg" width="100%" alt="Diego Smarrini · Engenharia de software · Desenvolvimento full stack, APIs e bancos de dados"></picture>
+<picture><source media="(max-width: 700px)" srcset="profile/cover-small.svg"><img src="profile/cover.svg" width="100%" alt="Diego Smarrini · Engenharia de software · Desenvolvimento full stack, APIs e games"></picture>
 
 <p align="center">
   <a href="https://linkedin.com/in/diego-smarrini"><img src="profile/link-linkedin.svg" width="111" alt="LinkedIn"></a>
@@ -42,7 +42,7 @@
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-06-small.svg"><img src="profile/section-06.svg" width="100%" alt="06 / Tecnologias"></picture>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=dark&amp;perline=12" alt="Tecnologias usadas nos projetos, listadas a seguir">
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=light&amp;perline=12" alt="Tecnologias usadas nos projetos, listadas a seguir">
 </p>
 
 ◆ **FRONT-END**<br>

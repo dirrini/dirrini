@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="880" height="308" viewBox="0 0 880 308">
 <title>Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes. Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.</title>
 <style>
-text{font-family:"Segoe UI",Arial,sans-serif}
+text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
+text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
 .mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
 @media(prefers-reduced-motion:no-preference){
  @keyframes blink{50%{opacity:.18}}
- @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
- .cursor{animation:blink 1.45s ease-in-out infinite}
- .reveal{animation:appear .55s ease-out both}
+ .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.5" y="0.5" width="879" height="307" rx="14" fill="#11131b" stroke="#2a2e42" /><text x="35" y="43" font-size="20" fill="#f1f3fc" font-weight="500" >Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio</text>
-<text x="35" y="72" font-size="20" fill="#f1f3fc" font-weight="500" >ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.</text>
-<text x="35" y="111" font-size="20" fill="#ccbdff" font-weight="500" >Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.</text><rect x="35" y="143" width="810" height="1" rx="0" fill="#2a2e42" stroke="none" /><rect x="35" y="142" width="62" height="3" rx="1.5" fill="#b297ff" stroke="none" /><rect x="36" y="171" width="8" height="8" rx="1" fill="#43dff1" stroke="none" transform="rotate(45 40 175)"/><text x="56" y="180" font-size="14" fill="#43dff1" font-weight="700" class="mono" letter-spacing="1.1">WEB</text><text x="210" y="180" font-size="18" fill="#f1f3fc" font-weight="450" >React, Vue e Next.js</text>
-<rect x="36" y="204" width="8" height="8" rx="1" fill="#b297ff" stroke="none" transform="rotate(45 40 208)"/><text x="56" y="213" font-size="14" fill="#b297ff" font-weight="700" class="mono" letter-spacing="1.1">BACKEND</text><text x="210" y="213" font-size="18" fill="#f1f3fc" font-weight="450" >ColdFusion, Lucee, PHP e Node.js</text>
-<rect x="36" y="237" width="8" height="8" rx="1" fill="#61e6a7" stroke="none" transform="rotate(45 40 241)"/><text x="56" y="246" font-size="14" fill="#61e6a7" font-weight="700" class="mono" letter-spacing="1.1">DADOS</text><text x="210" y="246" font-size="18" fill="#f1f3fc" font-weight="450" >Oracle, SQL Server e PostgreSQL</text>
-<rect x="36" y="270" width="8" height="8" rx="1" fill="#ff8fc8" stroke="none" transform="rotate(45 40 274)"/><text x="56" y="279" font-size="14" fill="#ff8fc8" font-weight="700" class="mono" letter-spacing="1.1">PROJETOS</text><text x="210" y="279" font-size="18" fill="#f1f3fc" font-weight="450" >TaborFlow, Tabor Ads e Arteira</text>
+<rect x="0.75" y="0.75" width="878.5" height="306.5" rx="24" fill="#f7faff" stroke="#cbdaf4" stroke-width="1.5"/><text x="35" y="43" font-size="20" fill="#071a3a" font-weight="500" >Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio</text>
+<text x="35" y="72" font-size="20" fill="#071a3a" font-weight="500" >ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.</text>
+<text x="35" y="111" font-size="20" fill="#0a58ff" font-weight="500" >Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.</text><rect x="35" y="143" width="810" height="1" rx="0" fill="#cbdaf4" stroke="none" /><rect x="35" y="142" width="62" height="3" rx="1.5" fill="#0a58ff" stroke="none" /><circle cx="40" cy="175" r="4" fill="#287ff8" /><text x="56" y="180" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">WEB</text><text x="210" y="180" font-size="18" fill="#071a3a" font-weight="450" >React, Vue e Next.js</text>
+<circle cx="40" cy="208" r="4" fill="#287ff8" /><text x="56" y="213" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">BACKEND</text><text x="210" y="213" font-size="18" fill="#071a3a" font-weight="450" >ColdFusion, Lucee, PHP e Node.js</text>
+<circle cx="40" cy="241" r="4" fill="#287ff8" /><text x="56" y="246" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">DADOS</text><text x="210" y="246" font-size="18" fill="#071a3a" font-weight="450" >Oracle, SQL Server e PostgreSQL</text>
+<circle cx="40" cy="274" r="4" fill="#287ff8" /><text x="56" y="279" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">PROJETOS</text><text x="210" y="279" font-size="18" fill="#071a3a" font-weight="450" >TaborFlow, Tabor Ads e Arteira</text>
 </svg>
