@@ -30,7 +30,7 @@ jobs:
           node scripts/activity.mjs
       - name: Publicar somente os gráficos alterados
         run: |
-          git add -- profile/{stats,languages,calendar,city}.svg
+          git add -- profile/{stats,languages,calendar,city}{,-small}.svg
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
