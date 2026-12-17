@@ -99,17 +99,21 @@ function section(index,title,command){
   return '## '+picture(file,`${index} / ${title}`);
 }
 const picture = (name,alt) => `<picture><source media="(max-width: 700px)" srcset="profile/${name}-small.svg"><img src="profile/${name}.svg" width="100%" alt="${escape(alt)}"></picture>`;
-const aboutAlt = 'Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes.';
+const interest = 'Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.';
+const aboutAlt = 'Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes. ' + interest;
 function about(small) {
-  const w=small?460:880, h=small?346:268, x=small?24:35;
+  const w=small?460:880, h=small?414:308, x=small?24:35;
   const description = small ? [
     'Desenvolvo sistemas para empresas há mais',
     'de 20 anos. Na série Tabor, crio ferramentas',
     'para planejar entregas, acompanhar campanhas',
-    'e analisar avaliações de clientes.'
+    'e analisar avaliações de clientes.',
+    'Sou entusiasta de games e contribuo em',
+    'repositórios públicos voltados ao PS5.'
   ] : [
     'Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio',
-    'ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.'
+    'ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.',
+    interest
   ];
   const rows = [
     ['WEB','React, Vue e Next.js',blue],
@@ -117,9 +121,12 @@ function about(small) {
     ['DADOS','Oracle, SQL Server e PostgreSQL',green],
     ['PROJETOS','TaborFlow, Tabor Ads e Arteira',pink]
   ];
-  const rule=small?156:103;
+  const rule=small?224:143;
   svg('about'+(small?'-small':''),w,h,aboutAlt,frame(w,h)
-    + description.map((s,i)=>text(x,(small?38:43)+i*29,s,small?17:20,white,500)).join('\n')
+    + description.map((s,i)=>{
+      const games = i >= (small ? 4 : 2);
+      return text(x,(small?38:43)+i*29+(games?10:0),s,small?17:20,games?'#ccbdff':white,500);
+    }).join('\n')
     +box(x,rule,w-x*2,1,0,edge)+box(x,rule-1,62,3,1.5,violet)
     +rows.map(([a,b,c],i)=>{
       const y=rule+(small?40:37)+i*(small?39:33);
@@ -146,6 +153,39 @@ function experience(small) {
       +detail.map((line,j)=>text(X,(small?84:142)+j*23,line,small?17:16,gray)).join(''));
   }).join('\n');
   svg(small?'experience-small':'experience',w,small?409:202,'Sistemas corporativos, APIs, mensageria e SQL',cards);
+}
+
+const contributions = [
+  {
+    file: 'retroarch', title: 'RetroArch para PS5', category: 'Emulação', color: violet,
+    pr: 122, repo:'mihawk-99/PS5_RetroArch', state: 'Incorporado',
+    lines: ['Ativei as notificações gráficas de','conquistas e incluí as fontes e os ícones','que aparecem durante o jogo.']
+  },
+  {
+    file: 'padrino', title: 'Padrino Store', category: 'Loja para PS5 com jailbreak', color: blue,
+    pr: 5, repo:'B4ckd0orl/Padrino-Store', state:'Proposta enviada',
+    lines: ['Propus recuperar o progresso de','downloads interrompidos ao reiniciar','o console, mesmo sem a fila original.']
+  }
+];
+function contributionCard({file,title,category,color,pr,repo,state,lines}) {
+  const url = `https://github.com/${repo}/pull/${pr}`;
+  const alt = `${title} · ${category}. ${lines.join(' ')} PR #${pr} · ${state}.`;
+  const pad = `<path d="M10 7h27c5 0 7 4 8 8l4 16c1 6-4 9-9 5l-8-8H17l-8 8c-5 4-10 1-9-5l4-16c1-4 2-8 6-8Z" fill="${color}" fill-opacity=".12" stroke="${color}" stroke-width="2.5"/>
+    <path d="M9 18h10m-5-5v10" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+    ${dot(33,20.5,2.5,pink)}${dot(39,15,2.5,green)}`;
+  svg(file,420,232,alt,`<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="${color}" stop-opacity=".12"/><stop offset=".8" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+${frame(420,232)}${box(1,1,418,230,14,'url(#ink)')}
+${group(342,20,pad)}
+${mono(23,34,category.toUpperCase(),13,color,700,'letter-spacing="1.05"')}
+${text(22,76,title,29,white,750,'letter-spacing="-.8"')}
+${lines.map((line,i)=>text(23,107+i*23,line,17,gray)).join('\n')}
+${box(23,172,374,1,0,edge)}
+${group(24,187,`<path d="M3 5v10m13 0V8c0-5-4-5-8-5m3-3-3 3 3 3" stroke="${color}" fill="none" stroke-width="2"/>`+
+  [[3,3],[3,17],[16,17]].map(([x,y])=>dot(x,y,2.4,panel,`stroke="${color}" stroke-width="2"`)).join(''))}
+${mono(54,203,`PR #${pr}`,16,color,700)}
+${text(147,203,state,16,white,600)}
+<path d="M377 205l13-13m-12 0h12v12" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return `<a href="${url}"><img src="profile/${file}.svg" alt="${escape(alt)}" width="400"></a>`;
 }
 
 const projects = [
@@ -235,16 +275,18 @@ save('README.md',[
   picture('about',aboutAlt),
   section('02','Experiência','cat experiencia.md'),
   picture('experience','Aplicações corporativas, APIs e mensageria, modelagem de dados e otimização de consultas SQL.'),
-  section('03','Projetos em destaque','ls projetos/'),
+  section('03','Contribuições em games','ls games/'),
+  center(...contributions.map(contributionCard)),
+  section('04','Projetos em destaque','ls projetos/'),
   center(...projects.slice(0,6).map(repoCard)),
-  section('04','Laboratório','ls laboratorio/'),
+  section('05','Laboratório','ls laboratorio/'),
   center(...projects.slice(6).map(repoCard)),
-  section('05','Tecnologias','cat stack.yml'),
+  section('06','Tecnologias','cat stack.yml'),
   center('<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=dark&amp;perline=12" alt="Tecnologias usadas nos projetos, listadas a seguir">'),
   ...stack.map(([label,...items])=>`◆ **${label.toUpperCase()}**<br>\n${items.map(t=>`<kbd>${t}</kbd>`).join(' ')}`),
-  section('06','Atividade','git log --stat'),
-  ...activity.map(([file,alt])=>`<img src="profile/${file}.svg" width="100%" alt="${alt}">`),
-  section('07','Contato','./contato'),
+  section('07','Atividade','git log --stat'),
+  ...activity.map(([file,alt])=>picture(file,alt)),
+  section('08','Contato','./contato'),
   center('Quer conversar sobre um projeto ou uma integração?<br>',`<a href="${linkedIn}">LinkedIn</a> · <a href="${site}#contato">Contato pelo site</a> · <a href="${site}#projetos">Demonstrações</a>`),
   '<img src="profile/footer.svg" width="100%" alt="Obrigado pela visita!">'
 ].join('\n\n'));

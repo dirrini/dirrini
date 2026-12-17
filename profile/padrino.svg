@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="420" height="232" viewBox="0 0 420 232">
+<title>Padrino Store · Loja para PS5 com jailbreak. Propus recuperar o progresso de downloads interrompidos ao reiniciar o console, mesmo sem a fila original. PR #5 · Proposta enviada.</title>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif}
+.mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes blink{50%{opacity:.18}}
+ @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+ .cursor{animation:blink 1.45s ease-in-out infinite}
+ .reveal{animation:appear .55s ease-out both}
+}
+</style>
+<defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#43dff1" stop-opacity=".12"/><stop offset=".8" stop-color="#43dff1" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="419" height="231" rx="14" fill="#11131b" stroke="#2a2e42" /><rect x="1" y="1" width="418" height="230" rx="14" fill="url(#ink)" stroke="none" />
+<g transform="translate(342 20)" ><path d="M10 7h27c5 0 7 4 8 8l4 16c1 6-4 9-9 5l-8-8H17l-8 8c-5 4-10 1-9-5l4-16c1-4 2-8 6-8Z" fill="#43dff1" fill-opacity=".12" stroke="#43dff1" stroke-width="2.5"/>
+    <path d="M9 18h10m-5-5v10" stroke="#43dff1" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="33" cy="20.5" r="2.5" fill="#ff8fc8" /><circle cx="39" cy="15" r="2.5" fill="#61e6a7" /></g>
+<text x="23" y="34" font-size="13" fill="#43dff1" font-weight="700" class="mono" letter-spacing="1.05">LOJA PARA PS5 COM JAILBREAK</text>
+<text x="22" y="76" font-size="29" fill="#f1f3fc" font-weight="750" letter-spacing="-.8">Padrino Store</text>
+<text x="23" y="107" font-size="17" fill="#bfc4d8" font-weight="400" >Propus recuperar o progresso de</text>
+<text x="23" y="130" font-size="17" fill="#bfc4d8" font-weight="400" >downloads interrompidos ao reiniciar</text>
+<text x="23" y="153" font-size="17" fill="#bfc4d8" font-weight="400" >o console, mesmo sem a fila original.</text>
+<rect x="23" y="172" width="374" height="1" rx="0" fill="#2a2e42" stroke="none" />
+<g transform="translate(24 187)" ><path d="M3 5v10m13 0V8c0-5-4-5-8-5m3-3-3 3 3 3" stroke="#43dff1" fill="none" stroke-width="2"/><circle cx="3" cy="3" r="2.4" fill="#11131b" stroke="#43dff1" stroke-width="2"/><circle cx="3" cy="17" r="2.4" fill="#11131b" stroke="#43dff1" stroke-width="2"/><circle cx="16" cy="17" r="2.4" fill="#11131b" stroke="#43dff1" stroke-width="2"/></g>
+<text x="54" y="203" font-size="16" fill="#43dff1" font-weight="700" class="mono" >PR #5</text>
+<text x="147" y="203" font-size="16" fill="#f1f3fc" font-weight="600" >Proposta enviada</text>
+<path d="M377 205l13-13m-12 0h12v12" fill="none" stroke="#43dff1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

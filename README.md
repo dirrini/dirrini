@@ -8,13 +8,20 @@
 
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-01-small.svg"><img src="profile/section-01.svg" width="100%" alt="01 / Sobre mim"></picture>
 
-<picture><source media="(max-width: 700px)" srcset="profile/about-small.svg"><img src="profile/about.svg" width="100%" alt="Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes."></picture>
+<picture><source media="(max-width: 700px)" srcset="profile/about-small.svg"><img src="profile/about.svg" width="100%" alt="Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes. Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5."></picture>
 
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-02-small.svg"><img src="profile/section-02.svg" width="100%" alt="02 / Experiência"></picture>
 
 <picture><source media="(max-width: 700px)" srcset="profile/experience-small.svg"><img src="profile/experience.svg" width="100%" alt="Aplicações corporativas, APIs e mensageria, modelagem de dados e otimização de consultas SQL."></picture>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-03-small.svg"><img src="profile/section-03.svg" width="100%" alt="03 / Projetos em destaque"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-03-small.svg"><img src="profile/section-03.svg" width="100%" alt="03 / Contribuições em games"></picture>
+
+<p align="center">
+  <a href="https://github.com/mihawk-99/PS5_RetroArch/pull/122"><img src="profile/retroarch.svg" alt="RetroArch para PS5 · Emulação. Ativei as notificações gráficas de conquistas e incluí as fontes e os ícones que aparecem durante o jogo. PR #122 · Incorporado." width="400"></a>
+  <a href="https://github.com/B4ckd0orl/Padrino-Store/pull/5"><img src="profile/padrino.svg" alt="Padrino Store · Loja para PS5 com jailbreak. Propus recuperar o progresso de downloads interrompidos ao reiniciar o console, mesmo sem a fila original. PR #5 · Proposta enviada." width="400"></a>
+</p>
+
+## <picture><source media="(max-width: 700px)" srcset="profile/section-04-small.svg"><img src="profile/section-04.svg" width="100%" alt="04 / Projetos em destaque"></picture>
 
 <p align="center">
   <a href="https://github.com/dirrini/tabor-flow"><img src="profile/tabor-flow.svg" alt="TaborFlow — Distribui tarefas entre equipes e mostra os prazos de cada projeto em uma linha do tempo. React, GraphQL, PostgreSQL." width="400"></a>
@@ -25,14 +32,14 @@
   <a href="https://github.com/dirrini/arteira-shop"><img src="profile/arteira-shop.svg" alt="Arteira — Loja de artesanato com catálogo, controle de estoque e pagamentos pelo Mercado Pago. React, Flask, MongoDB." width="400"></a>
 </p>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-04-small.svg"><img src="profile/section-04.svg" width="100%" alt="04 / Laboratório"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-05-small.svg"><img src="profile/section-05.svg" width="100%" alt="05 / Laboratório"></picture>
 
 <p align="center">
   <a href="https://github.com/dirrini/po-integration-example"><img src="profile/po-integration-example.svg" alt="Nexus Orders — Simula pedidos de compra e usa filas para enviá-los a uma API GraphQL. Angular, ASP.NET Core, RabbitMQ." width="400"></a>
   <a href="https://github.com/dirrini/php-oauth"><img src="profile/php-oauth.svg" alt="PHP OAuth — Demonstra como integrar provedores de login em uma aplicação PHP com Hybridauth. PHP, Hybridauth, Docker." width="400"></a>
 </p>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-05-small.svg"><img src="profile/section-05.svg" width="100%" alt="05 / Tecnologias"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-06-small.svg"><img src="profile/section-06.svg" width="100%" alt="06 / Tecnologias"></picture>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=dark&amp;perline=12" alt="Tecnologias usadas nos projetos, listadas a seguir">
@@ -53,17 +60,17 @@
 ◆ **INFRAESTRUTURA**<br>
 <kbd>Docker</kbd> <kbd>Kubernetes</kbd> <kbd>Nginx</kbd> <kbd>AWS</kbd> <kbd>Azure</kbd> <kbd>GCP</kbd> <kbd>GitHub Actions</kbd>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-06-small.svg"><img src="profile/section-06.svg" width="100%" alt="06 / Atividade"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-07-small.svg"><img src="profile/section-07.svg" width="100%" alt="07 / Atividade"></picture>
 
-<img src="profile/stats.svg" width="100%" alt="Contribuições, dias ativos, recorde diário e projetos públicos">
+<picture><source media="(max-width: 700px)" srcset="profile/stats-small.svg"><img src="profile/stats.svg" width="100%" alt="Contribuições, dias ativos, recorde diário e projetos públicos"></picture>
 
-<img src="profile/languages.svg" width="100%" alt="Participação média das linguagens nos projetos públicos, sem forks">
+<picture><source media="(max-width: 700px)" srcset="profile/languages-small.svg"><img src="profile/languages.svg" width="100%" alt="Participação média das linguagens nos projetos públicos, sem forks"></picture>
 
-<img src="profile/calendar.svg" width="100%" alt="Calendário de contribuições dos últimos 12 meses">
+<picture><source media="(max-width: 700px)" srcset="profile/calendar-small.svg"><img src="profile/calendar.svg" width="100%" alt="Calendário de contribuições dos últimos 12 meses"></picture>
 
-<img src="profile/city.svg" width="100%" alt="Contribuições em 3D. A altura de cada coluna representa a atividade daquele dia.">
+<picture><source media="(max-width: 700px)" srcset="profile/city-small.svg"><img src="profile/city.svg" width="100%" alt="Contribuições em 3D. A altura de cada coluna representa a atividade daquele dia."></picture>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-07-small.svg"><img src="profile/section-07.svg" width="100%" alt="07 / Contato"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-08-small.svg"><img src="profile/section-08.svg" width="100%" alt="08 / Contato"></picture>
 
 <p align="center">
   Quer conversar sobre um projeto ou uma integração?<br>
