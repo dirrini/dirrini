@@ -1,0 +1,39 @@
+name: Gráficos de atividade
+on:
+  schedule:
+    - cron: '27 8 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/activity.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: false
+
+jobs:
+  activity:
+    if: github.repository == 'dirrini/dirrini' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Gerar os gráficos públicos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p profile
+          node scripts/activity.mjs
+      - name: Publicar somente os gráficos alterados
+        run: |
+          git add -- profile/{stats,languages,calendar,city}.svg
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Atualiza os gráficos de atividade"
+            git push origin HEAD:main
+          fi
