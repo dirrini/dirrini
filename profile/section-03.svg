@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="880" height="66" viewBox="0 0 880 66">
-<title>03 / Contribuições em games</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="880" height="66" viewBox="0 0 880 66">
+<title>03 / Gaming contributions</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -9,5 +9,5 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
  .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.75" y="0.75" width="878.5" height="64.5" rx="33" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/><circle cx="33" cy="33" r="26" fill="#eaf2ff" /><text x="33" y="40" font-size="18" fill="#0a58ff" font-weight="700" text-anchor="middle">03</text><text x="70" y="42" font-size="27" fill="#071a3a" font-weight="700" letter-spacing="-.65">Contribuições em games</text><text x="855" y="39" font-size="16" fill="#51627c" font-weight="500" class="mono" text-anchor="end">$ ls games/</text>
+<rect x="0.75" y="0.75" width="878.5" height="64.5" rx="33" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/><circle cx="33" cy="33" r="26" fill="#eaf2ff" /><text x="33" y="40" font-size="18" fill="#0a58ff" font-weight="700" text-anchor="middle">03</text><text x="70" y="42" font-size="27" fill="#071a3a" font-weight="700" letter-spacing="-.65">Gaming contributions</text><text x="855" y="39" font-size="16" fill="#51627c" font-weight="500" class="mono" text-anchor="end">$ ls games/</text>
 </svg>

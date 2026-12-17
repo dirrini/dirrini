@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="113" height="40" viewBox="0 0 113 40">
-<title>Projetos</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="113" height="40" viewBox="0 0 113 40">
+<title>Projects</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -9,5 +9,5 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
  .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.75" y="0.75" width="111.5" height="38.5" rx="20" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/><g transform="translate(12 9)" stroke="#0a58ff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 5h6l2 3h10v10H2z"/></g><text x="69" y="25" font-size="15" fill="#071a3a" font-weight="700" text-anchor="middle">Projetos</text>
+<rect x="0.75" y="0.75" width="111.5" height="38.5" rx="20" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/><g transform="translate(12 9)" stroke="#0a58ff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 5h6l2 3h10v10H2z"/></g><text x="69" y="25" font-size="15" fill="#071a3a" font-weight="700" text-anchor="middle">Projects</text>
 </svg>

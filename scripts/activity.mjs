@@ -1,5 +1,5 @@
-// node scripts/activity.mjs      — usa a autenticação do GitHub CLI
-// node scripts/activity.mjs --stdin < resposta.json
+// node scripts/activity.mjs      — uses GitHub CLI authentication
+// node scripts/activity.mjs --stdin < response.json
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -23,7 +23,7 @@ const query = `query($cursor: String) {
 }`;
 
 function readUser(response) {
-  if (response.errors?.length || !response.data?.user) throw Error('Resposta incompleta do GitHub.');
+  if (response.errors?.length || !response.data?.user) throw Error('GitHub returned an incomplete response.');
   return response.data.user;
 }
 
@@ -46,13 +46,13 @@ function collect() {
 const bg = '#ffffff', frost = '#f7faff', ice = '#eaf2ff', line = '#cbdaf4';
 const ink = '#071a3a', dim = '#51627c', blue = '#0a58ff';
 const levels = [ice, '#adcfff', '#6ea6ff', '#357aff', blue];
-const months = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-const number = n => n.toLocaleString('pt-BR');
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const number = n => n.toLocaleString('en-US');
 const round = n => +n.toFixed(2);
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-function dateBR(date) {
+function formatDate(date) {
   const [year, month, day] = date.split('-');
-  return `${day} ${months[+month - 1]} ${year}`;
+  return `${months[+month - 1]} ${+day}, ${year}`;
 }
 
 const text = (x, y, value, size = 14, color = ink, weight = 500, anchor = 'start', display = false) =>
@@ -60,7 +60,7 @@ const text = (x, y, value, size = 14, color = ink, weight = 500, anchor = 'start
 const box = (x, y, w, h, r, color, stroke = 'none') =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}" stroke="${stroke}"/>`;
 function svg(height, title, body, width = 880) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+  return `<svg xmlns="http://www.w3.org/2000/svg" lang="en-US" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
 <title>${escape(title)}</title>
 <style>
 text{font-family:Manrope,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -82,10 +82,10 @@ function panel(height, title, note, body, width = 880, largeText = false) {
 function stats(days, projects, count, active, small = false) {
   const best = days.reduce((a, b) => a.contributionCount > b.contributionCount ? a : b);
   const metrics = [
-    ['Contribuições', count, 'Últimos 12 meses', 'M2 12h5m10 0h5M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0'],
-    ['Dias ativos', active, 'Com contribuições', 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4'],
-    ['Recorde diário', best.contributionCount, active ? dateBR(best.date) : 'Últimos 12 meses', 'M2 18l7-7 4 4 9-10m-7 0h7v7'],
-    ['Projetos públicos', projects.length, 'Sem forks ou perfil', 'M5 18V4q0-2 2-2h12v19H7a2.5 2.5 0 1 1 0-5h12M9 6h6m-6 4h4'],
+    ['Contributions', count, 'Past 12 months', 'M2 12h5m10 0h5M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0'],
+    ['Active days', active, 'At least one contribution', 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4'],
+    ['Daily high', best.contributionCount, active ? formatDate(best.date) : 'Past 12 months', 'M2 18l7-7 4 4 9-10m-7 0h7v7'],
+    ['Public projects', projects.length, 'Excludes forks & profile', 'M5 18V4q0-2 2-2h12v19H7a2.5 2.5 0 1 1 0-5h12M9 6h6m-6 4h4'],
   ];
   const cols = small ? 2 : 4;
   return svg(small ? 300 : 144, metrics.map(([name, value]) => name + ' · ' + number(value)).join(', '),
@@ -114,7 +114,7 @@ function languages(projects, small = false) {
   }
   const items = [...shares.values()].sort((a, b) => b.weight - a.weight).slice(0, 7);
   const rest = total - items.reduce((sum, item) => sum + item.weight, 0);
-  if (rest > 1e-8) items.push({ name: 'Outras', color: '#8490aa', weight: rest });
+  if (rest > 1e-8) items.push({ name: 'Other', color: '#8490aa', weight: rest });
   const cols = small ? 2 : 4, panelWidth = small ? 460 : 880;
   let x = 25;
   let bar = '', legend = '';
@@ -124,15 +124,24 @@ function languages(projects, small = false) {
     bar += box(round(x), 55, round(width), 15, 0, color);
     x += width;
     const col = 25 + 211 * (i % cols), row = 104 + 30 * Math.floor(i / cols);
-    const label = pct < .05 ? '<0,1%' : pct.toFixed(1).replace('.', ',') + '%';
+    const label = pct < .05 ? '<0.1%' : pct.toFixed(1) + '%';
     legend += box(col, row - 10, 10, 10, 5, color, 'rgba(7,26,58,.16)')
       + text(col + 17, row, name, name.length > 14 ? 12 : 14, ink, 600)
       + text(col + 193, row, label, 14, dim, 600, 'end');
   });
-  return panel(98 + 30 * Math.max(1, Math.ceil(items.length / cols)), 'Linguagens', 'Média por projeto público · sem forks',
+  return panel(98 + 30 * Math.max(1, Math.ceil(items.length / cols)), 'Languages', 'Average per public repo · no forks',
     '<clipPath id="bar">' + box(25, 55, panelWidth - 50, 15, 7, ink) + '</clipPath>'
     + '<g clip-path="url(#bar)">' + bar + '</g>' + box(25, 55, panelWidth - 50, 15, 7, 'none', 'rgba(7,26,58,.12)')
-    + (legend || text(25, 104, 'Sem linguagens identificadas.')), panelWidth);
+    + (legend || text(25, 104, 'No languages detected.')), panelWidth);
+}
+
+function monthLabel(weeks, i, small) {
+  const monthAt = index => weeks[index]?.contributionDays[0].date.slice(5, 7);
+  const month = monthAt(i);
+  if (month === monthAt(i - 1) || i >= weeks.length - 1) return '';
+  // Leave enough room between the first two labels when the range starts mid-month.
+  if (i === 0 && month !== monthAt(small ? 3 : 1)) return '';
+  return months[+month - 1];
 }
 
 function calendar(weeks, period, level, small = false) {
@@ -140,46 +149,39 @@ function calendar(weeks, period, level, small = false) {
   const left = (small ? 465 : 452) - weeks.length * step / 2;
   const legend = small ? 23 : 12;
   const offset = small ? 30 : 0;
-  let body = '', last = '';
+  let body = '';
   weeks.forEach(({ contributionDays }, i) => {
     const x = round(left + step * i);
-    const month = months[+contributionDays[0].date.slice(5, 7) - 1];
-    if (month !== last && i < weeks.length - 1 && (i || contributionDays[0].date.slice(8) < '23')) {
-      body += text(x, 64 + offset, month, legend, dim);
-    }
-    last = month;
+    const month = monthLabel(weeks, i, small);
+    if (month) body += text(x, 64 + offset, month, legend, dim);
     body += `<g class="week" style="animation-delay:${i * 13}ms">`;
     for (const { weekday, contributionCount } of contributionDays) {
       body += box(x, round(75 + offset + step * weekday), round(step - 3), round(step - 3), 3, levels[level(contributionCount)]);
     }
     body += '</g>\n';
   });
-  for (const [j, day] of [[1,'seg'], [3,'qua'], [5,'sex']]) body += text(round(left - 9), round((small ? 119 : 85) + j * step), day, legend, dim, 500, 'end');
+  for (const [j, day] of [[1,'Mon'], [3,'Wed'], [5,'Fri']]) body += text(round(left - 9), round((small ? 119 : 85) + j * step), day, legend, dim, 500, 'end');
   const legendY = small ? 248 : 205;
-  body += text(small ? 667 : 714, legendY, 'menos', legend, dim, 500, 'end') + text(small ? 805 : 825, legendY, 'mais', legend, dim);
+  body += text(small ? 667 : 714, legendY, 'Less', legend, dim, 500, 'end') + text(small ? 805 : 825, legendY, 'More', legend, dim);
   const side = small ? 19 : 13;
   levels.forEach((color, i) => { body += box((small ? 678 : 725) + i * (side + 6), legendY + 2 - side, side, side, 3, color); });
-  return panel(small ? 270 : 224, 'Contribuições por dia', period, body, 880, small);
+  return panel(small ? 270 : 224, 'Daily contributions', period, body, 880, small);
 }
 
 function city(weeks, period, level, max, streak, average, small = false) {
   const step = 713 / weeks.length;
   const value = small ? 30 : 19, label = small ? 23 : 13, xAvg = small ? 573 : 650;
-  let body = text(850, small ? 96 : 75, `${streak} ${streak === 1 ? 'dia seguido' : 'dias seguidos'}`, value, blue, 700, 'end', true)
-    + text(850, small ? 128 : 95, 'Maior sequência', label, dim, 500, 'end')
+  let body = text(850, small ? 96 : 75, `${streak} ${streak === 1 ? 'day' : 'days'}`, value, blue, 700, 'end', true)
+    + text(850, small ? 128 : 95, 'Longest streak', label, dim, 500, 'end')
     + text(xAvg, small ? 96 : 75, average, value, blue, 700, 'end', true)
-    + text(xAvg, small ? 128 : 95, 'Média por dia ativo', label, dim, 500, 'end');
-  // Dois vetores da grade projetados no plano da imagem. O eixo vertical representa o volume diário.
+    + text(xAvg, small ? 128 : 95, 'Average per active day', label, dim, 500, 'end');
+  // Project the grid onto the image plane. Height represents daily contributions.
   const a = round(step * .84), b = 1.8, c = -8.4, d = 5.2;
   const top = `l${a} ${b} ${c} ${d} -${a} -${b}z`;
-  let last = '';
   weeks.forEach(({ contributionDays }, i) => {
     const x = 120 + i * step, y = (small ? 214 : 158) + i * 2.15;
-    const month = months[+contributionDays[0].date.slice(5, 7) - 1];
-    if (month !== last && i < weeks.length - 1 && (i || contributionDays[0].date.slice(8) < '23')) {
-      body += text(round(x - 83), round(y + (small ? 68 : 60)), month, small ? 22 : 12, dim);
-    }
-    last = month;
+    const month = monthLabel(weeks, i, small);
+    if (month) body += text(round(x - 83), round(y + (small ? 68 : 60)), month, small ? 22 : 12, dim);
     body += `<g class="week" style="animation-delay:${i * 13}ms">`;
     for (const { weekday, contributionCount: n } of contributionDays) {
       const h = n ? round(5 + 79 * Math.sqrt(n / max)) : 2;
@@ -192,9 +194,9 @@ function city(weeks, period, level, max, streak, average, small = false) {
     }
     body += '</g>\n';
   });
-  body += text(25, small ? 406 : 333, 'Cada coluna representa um dia.', small ? 24 : 14, ink, 600)
-    + text(25, small ? 438 : 353, 'Quanto mais alta, mais contribuições.', label, dim);
-  return panel(small ? 462 : 375, 'Atividade em 3D', period, body, 880, small);
+  body += text(25, small ? 406 : 333, 'Each column represents one day.', small ? 24 : 14, ink, 600)
+    + text(25, small ? 438 : 353, 'Taller columns mean more contributions.', label, dim);
+  return panel(small ? 462 : 375, 'Contributions in 3D', period, body, 880, small);
 }
 
 export function renderActivity(user) {
@@ -202,11 +204,11 @@ export function renderActivity(user) {
     && r.owner.login.toLowerCase() === 'dirrini' && r.name.toLowerCase() !== 'dirrini');
   const weeks = user.contributionsCollection.contributionCalendar.weeks;
   const days = weeks.flatMap(w => w.contributionDays);
-  if (!days.length) throw Error('O calendário não retornou dias.');
+  if (!days.length) throw Error('The contribution calendar is empty.');
   const count = days.reduce((sum, day) => sum + day.contributionCount, 0);
   const active = days.filter(day => day.contributionCount).length;
-  const average = (count / (active || 1)).toFixed(1).replace('.', ',');
-  const period = dateBR(days[0].date) + ' – ' + dateBR(days.at(-1).date);
+  const average = (count / (active || 1)).toFixed(1);
+  const period = formatDate(days[0].date) + ' – ' + formatDate(days.at(-1).date);
   const max = Math.max(1, ...days.map(d => d.contributionCount));
   const level = n => Math.ceil(4 * Math.sqrt(n / max));
   let streak = 0, current = 0;

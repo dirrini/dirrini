@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="880" height="308" viewBox="0 0 880 308">
-<title>Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes. Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="880" height="366" viewBox="0 0 880 366">
+<title>For over 20 years, I’ve built enterprise web applications with ColdFusion, Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and deploy applications to the cloud. I’m also a gaming enthusiast. I contribute to public PS5 projects including RetroArch and Padrino Store. FRONTEND · React, Next.js, Tailwind CSS. BACKEND · ColdFusion, Lucee, PHP, Node.js. DATABASES · Oracle, SQL Server, MySQL. CLOUD · AWS, Google Cloud, Azure, OCI.</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -9,10 +9,12 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
  .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.75" y="0.75" width="878.5" height="306.5" rx="24" fill="#f7faff" stroke="#cbdaf4" stroke-width="1.5"/><text x="35" y="43" font-size="20" fill="#071a3a" font-weight="500" >Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio</text>
-<text x="35" y="72" font-size="20" fill="#071a3a" font-weight="500" >ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.</text>
-<text x="35" y="111" font-size="20" fill="#0a58ff" font-weight="500" >Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.</text><rect x="35" y="143" width="810" height="1" rx="0" fill="#cbdaf4" stroke="none" /><rect x="35" y="142" width="62" height="3" rx="1.5" fill="#0a58ff" stroke="none" /><circle cx="40" cy="175" r="4" fill="#287ff8" /><text x="56" y="180" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">WEB</text><text x="210" y="180" font-size="18" fill="#071a3a" font-weight="450" >React, Vue e Next.js</text>
-<circle cx="40" cy="208" r="4" fill="#287ff8" /><text x="56" y="213" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">BACKEND</text><text x="210" y="213" font-size="18" fill="#071a3a" font-weight="450" >ColdFusion, Lucee, PHP e Node.js</text>
-<circle cx="40" cy="241" r="4" fill="#287ff8" /><text x="56" y="246" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">DADOS</text><text x="210" y="246" font-size="18" fill="#071a3a" font-weight="450" >Oracle, SQL Server e PostgreSQL</text>
-<circle cx="40" cy="274" r="4" fill="#287ff8" /><text x="56" y="279" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing="1.1">PROJETOS</text><text x="210" y="279" font-size="18" fill="#071a3a" font-weight="450" >TaborFlow, Tabor Ads e Arteira</text>
+<rect x="0.75" y="0.75" width="878.5" height="364.5" rx="24" fill="#f7faff" stroke="#cbdaf4" stroke-width="1.5"/><text x="35" y="43" font-size="20" fill="#071a3a" font-weight="500" >For over 20 years, I’ve built enterprise web applications with ColdFusion,</text>
+<text x="35" y="72" font-size="20" fill="#071a3a" font-weight="500" >Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and</text>
+<text x="35" y="101" font-size="20" fill="#071a3a" font-weight="500" >deploy applications to the cloud.</text>
+<text x="35" y="140" font-size="20" fill="#0a58ff" font-weight="500" >I’m also a gaming enthusiast. I contribute to public PS5 projects</text>
+<text x="35" y="169" font-size="20" fill="#0a58ff" font-weight="500" >including RetroArch and Padrino Store.</text><rect x="35" y="201" width="810" height="1" rx="0" fill="#cbdaf4" stroke="none" /><rect x="35" y="200" width="62" height="3" rx="1.5" fill="#0a58ff" stroke="none" /><circle cx="40" cy="233" r="4" fill="#287ff8" /><text x="56" y="238" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing=".8">FRONTEND</text><text x="210" y="238" font-size="18" fill="#071a3a" font-weight="450" >React, Next.js, Tailwind CSS</text>
+<circle cx="40" cy="266" r="4" fill="#287ff8" /><text x="56" y="271" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing=".8">BACKEND</text><text x="210" y="271" font-size="18" fill="#071a3a" font-weight="450" >ColdFusion, Lucee, PHP, Node.js</text>
+<circle cx="40" cy="299" r="4" fill="#287ff8" /><text x="56" y="304" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing=".8">DATABASES</text><text x="210" y="304" font-size="18" fill="#071a3a" font-weight="450" >Oracle, SQL Server, MySQL</text>
+<circle cx="40" cy="332" r="4" fill="#287ff8" /><text x="56" y="337" font-size="14" fill="#0a58ff" font-weight="700" letter-spacing=".8">CLOUD</text><text x="210" y="337" font-size="18" fill="#071a3a" font-weight="450" >AWS, Google Cloud, Azure, OCI</text>
 </svg>

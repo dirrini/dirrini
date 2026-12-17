@@ -1,8 +1,8 @@
-// Atualize os dados aqui e execute node scripts/profile.mjs para recriar o README e as ilustrações.
+// Edit the content here, then run node scripts/profile.mjs to regenerate the README and artwork.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const owner = 'https://github.com/dirrini';
-const site = 'https://dirrini.tech/pt';
+const site = 'https://dirrini.tech/en';
 const linkedIn = 'https://linkedin.com/in/diego-smarrini';
 const root = new URL('../', import.meta.url);
 mkdirSync(new URL('profile/', root), {recursive: true});
@@ -21,7 +21,7 @@ const dot = (x,y,r,color,attrs='') => `<circle cx="${x}" cy="${y}" r="${r}" fill
 const group = (x,y,parts,attrs='') => `<g transform="translate(${x} ${y})" ${attrs}>${parts}</g>`;
 const middle = 'text-anchor="middle"', end = 'text-anchor="end"';
 function svg(name,w,h,title,content) {
-  save(`profile/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" role="img" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  save(`profile/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 <title>${escape(title)}</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
@@ -37,7 +37,7 @@ ${content}
 }
 const frame = (w,h,r=22,fill=panel) => box(.75,.75,w-1.5,h-1.5,r,fill,edge,'stroke-width="1.5"');
 const brand = readFileSync(new URL('profile/dirrini.png', root)).toString('base64');
-const heroAlt = 'Diego Smarrini · Engenharia de software · Desenvolvimento full stack, APIs e games';
+const heroAlt = 'Diego Smarrini · Software Engineer · Full-stack web development, APIs, and cloud infrastructure';
 function hero(small) {
   const [w,h] = small ? [460,285] : [920,325];
   const x=small?24:48;
@@ -52,11 +52,11 @@ function hero(small) {
       'class="tile"')
     + mark
     + `<g class="orbit">${dot(tile*.67,0,small?4:7,'#4796ff')}${dot(-tile*.67,0,small?3:5,blue)}</g>`);
-  const captions = ['Desenvolvimento full stack','APIs e bancos de dados','Games e código aberto'];
+  const captions = ['Full-stack web development','API design and database performance','Cloud infrastructure'];
   const typing = captions.map((s,i)=>`<g class="type t${i}">${text(22,0,s,small?16:19,gray,500)}</g>`).join('');
   const header = `<text x="${x}" y="${small?42:58}" font-size="${small?19:23}" font-weight="750" letter-spacing="-.9"><tspan fill="${navy}">dirrini</tspan><tspan fill="${blue}">.tech</tspan></text>`
     + text(x-2,small?166:154,'Diego Smarrini',small?52:68,navy,750,'letter-spacing="-2.2"')
-    + text(x-1,small?206:207,'Engenharia de Software',small?29:40,blue,700,'letter-spacing="-1.25"')
+    + text(x-1,small?206:207,'Software Engineer',small?29:40,blue,700,'letter-spacing="-1.25"')
     + group(x+1,small?251:270,dot(6,-6,9,blue,'opacity=".11"')+dot(6,-6,4,blue,'class="pulse"')+typing);
   svg(small?'cover-small':'cover',w,h,heroAlt,`<defs>
 <linearGradient id="wash" x2="1" y2=".45"><stop stop-color="#ffffff"/><stop offset=".64" stop-color="#f1f7ff"/><stop offset="1" stop-color="#ddecff"/></linearGradient>
@@ -87,56 +87,71 @@ function section(index,title,command){
     svg(file+(small?'-small':''),w,h,`${index} / ${title}`,frame(w,h,h/2)
      +dot(h/2,h/2,h/2-7,ice)
      +text(h/2,small?34:40,index,small?16:18,blue,700,middle)
-     +text(h+4,small?36:42,title,small?23:27,navy,700,'letter-spacing="-.65"')
+     +text(h+4,small?36:42,title.split(' · ')[0],small?23:27,navy,700,'letter-spacing="-.65"')
+     +(title.endsWith(' · Ongoing') ? group(small?218:255,small?14:17,
+        box(0,0,small?105:118,small?28:32,16,ice)
+        +dot(16,small?14:16,4,blue,'class="pulse"')
+        +text(28,small?19:22,'Ongoing',small?15:17,blue,700)) : '')
      +mono(w-25,small?33:39,'$ '+command,small?13:16,gray,500,end));
   }
   return '## '+picture(file,`${index} / ${title}`);
 }
 const picture = (name,alt) => `<picture><source media="(max-width: 700px)" srcset="profile/${name}-small.svg"><img src="profile/${name}.svg" width="100%" alt="${escape(alt)}"></picture>`;
-const interest = 'Sou entusiasta de games e contribuo em repositórios públicos voltados ao PS5.';
-const aboutAlt = 'Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações de clientes. ' + interest;
+const bio = [
+  'For over 20 years, I’ve built enterprise web applications with ColdFusion,',
+  'Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and',
+  'deploy applications to the cloud.'
+];
+const interests = [
+  'I’m also a gaming enthusiast. I contribute to public PS5 projects',
+  'including RetroArch and Padrino Store.'
+];
+const skills = [
+  ['FRONTEND','React, Next.js, Tailwind CSS'],
+  ['BACKEND','ColdFusion, Lucee, PHP, Node.js'],
+  ['DATABASES','Oracle, SQL Server, MySQL'],
+  ['CLOUD','AWS, Google Cloud, Azure, OCI']
+];
+const aboutAlt = [...bio,...interests,...skills.map(([label,items])=>`${label} · ${items}.`)].join(' ');
 function about(small) {
-  const w=small?460:880, h=small?414:308, x=small?24:35;
-  const description = small ? [
-    'Desenvolvo sistemas para empresas há mais',
-    'de 20 anos. Na série Tabor, crio ferramentas',
-    'para planejar entregas, acompanhar campanhas',
-    'e analisar avaliações de clientes.',
-    'Sou entusiasta de games e contribuo em',
-    'repositórios públicos voltados ao PS5.'
-  ] : [
-    'Desenvolvo sistemas para empresas há mais de 20 anos. Na série Tabor, crio',
-    'ferramentas para planejar entregas, acompanhar campanhas e analisar avaliações.',
-    interest
-  ];
-  const rows = [
-    ['WEB','React, Vue e Next.js'],
-    ['BACKEND','ColdFusion, Lucee, PHP e Node.js'],
-    ['DADOS','Oracle, SQL Server e PostgreSQL'],
-    ['PROJETOS','TaborFlow, Tabor Ads e Arteira']
-  ];
-  const rule=small?224:143;
+  const w=small?460:880, x=small?24:35;
+  const work = small ? [
+    'For over 20 years, I’ve built enterprise web',
+    'applications with ColdFusion, Lucee, PHP,',
+    'and JavaScript. I design REST APIs, tune',
+    'SQL queries, and deploy applications',
+    'to the cloud.'
+  ] : bio;
+  const games = small ? [
+    'I’m also a gaming enthusiast. I contribute to',
+    'public PS5 projects including RetroArch',
+    'and Padrino Store.'
+  ] : interests;
+  const description = [...work,...games];
+  if (description.join(' ') !== [...bio,...interests].join(' ')) throw Error('About text differs across screen sizes.');
+  const rule = (small ? 50 : 56) + description.length * 29;
+  const h = rule + (small ? 190 : 165);
   svg('about'+(small?'-small':''),w,h,aboutAlt,frame(w,h,24,'#f7faff')
     + description.map((s,i)=>{
-      const games = i >= (small ? 4 : 2);
-      return text(x,(small?38:43)+i*29+(games?10:0),s,small?17:20,games?blue:navy,500);
+      const personal = i >= work.length;
+      return text(x,(small?38:43)+i*29+(personal?10:0),s,small?17:20,personal?blue:navy,500);
     }).join('\n')
     +box(x,rule,w-x*2,1,0,edge)+box(x,rule-1,62,3,1.5,blue)
-    +rows.map(([a,b],i)=>{
+    +skills.map(([a,b],i)=>{
       const y=rule+(small?40:37)+i*(small?39:33);
       return dot(x+5,y-5,4,sky)
-        + text(x+21,y,a,small?13.5:14,blue,700,'letter-spacing="1.1"')+text(small?143:210,y,b,small?16:18,navy,450);
+        + text(x+21,y,a,small?13:14,blue,700,'letter-spacing=".8"')+text(small?143:210,y,b,small?16:18,navy,450);
     }).join('\n'));
 }
 
 const areas = [
-  ['Aplicações web','01','Sistemas corporativos',['Crio interfaces para gerenciar','tarefas, prazos e equipes.'],'M2 5h26v21H2zM2 11h26M7 8h.2M11 8h.2M7 16h6m-6 5h12'],
-  ['Integrações','02','APIs e mensageria',['Integro sistemas com REST,','SOAP, GraphQL e filas.'],'M11 8l-8 7 8 7m8-14 8 7-8 7M17 4l-4 22'],
-  ['Banco de dados','03','Modelagem e SQL',['Modelo bancos de dados e','otimizo consultas SQL.'],'M3 7a12 4 0 1 0 24 0a12 4 0 1 0-24 0v16a12 4 0 0 0 24 0V7M3 15a12 4 0 0 0 24 0']
+  ['Web applications','Responsive design',['I build accessible interfaces','with React and Next.js.'],'M2 5h26v21H2zM2 11h26M7 8h.2M11 8h.2M7 16h6m-6 5h12'],
+  ['Integrations','API design',['I connect internal systems to','third-party services via REST.'],'M11 8l-8 7 8 7m8-14 8 7-8 7M17 4l-4 22'],
+  ['Infrastructure','Cloud deployments',['I manage Windows and Linux','servers and CI/CD pipelines.'],'M3 3H27V13H3zM3 17H27V27H3zM8 8h1m-1 14h1M16 8h6m-6 14h6']
 ];
 function experience(small) {
   const w=small?460:880;
-  const cards = areas.map(([label,n,topic,detail,path],i)=>{
+  const cards = areas.map(([label,topic,detail,path],i)=>{
     const W=small?460:284, H=small?129:202, X=small?89:22;
     return group(small?0:i*298, small?i*140:0,frame(W,H,22,i===0?ice:panel)
       +dot(small?45:44,small?61:46,23,blue,'opacity=".10"')
@@ -145,19 +160,19 @@ function experience(small) {
       +text(X,small?57:106,topic,small?21:20,navy,700)
       +detail.map((line,j)=>text(X,(small?84:142)+j*23,line,small?17:16,gray)).join(''));
   }).join('\n');
-  svg(small?'experience-small':'experience',w,small?409:202,'Sistemas corporativos, APIs, mensageria e SQL',cards);
+  svg(small?'experience-small':'experience',w,small?409:202,'Responsive web interfaces, REST API integrations, Windows and Linux server administration, and CI/CD pipelines',cards);
 }
 
 const contributions = [
   {
-    file: 'retroarch', title: 'RetroArch para PS5', category: 'Emulação',
-    pr: 122, repo:'mihawk-99/PS5_RetroArch', state: 'Incorporado',
-    lines: ['Ativei as notificações gráficas de','conquistas e incluí as fontes e os ícones','que aparecem durante o jogo.']
+    file: 'retroarch', title: 'RetroArch for PS5', category: 'Emulation',
+    pr: 122, repo:'mihawk-99/PS5_RetroArch', state: 'Merged',
+    lines: ['I enabled on-screen achievement alerts','and bundled the fonts and icons they','use during gameplay.']
   },
   {
-    file: 'padrino', title: 'Padrino Store', category: 'Loja para PS5 com jailbreak',
-    pr: 5, repo:'B4ckd0orl/Padrino-Store', state:'Proposta enviada',
-    lines: ['Propus recuperar o progresso de','downloads interrompidos ao reiniciar','o console, mesmo sem a fila original.']
+    file: 'padrino', title: 'Padrino Store', category: 'Jailbroken PS5 consoles',
+    pr: 5, repo:'B4ckd0orl/Padrino-Store', state:'Submitted',
+    lines: ['I proposed restoring download progress','after a restart, even when the original','queue entry is missing.']
   }
 ];
 function contributionCard({file,title,category,pr,repo,state,lines}) {
@@ -182,24 +197,39 @@ ${text(147,203,state,16,navy,600)}
   return `<a href="${url}"><img src="profile/${file}.svg" alt="${escape(alt)}" width="400"></a>`;
 }
 
-const projects = [
-  ['tabor-flow','TaborFlow','Gestão de projetos',
-    ['Distribui tarefas entre equipes e mostra','os prazos de cada projeto em uma','linha do tempo.'],['React','GraphQL','PostgreSQL']],
-  ['tabor-ads','Tabor Ads','Análise de anúncios',
-    ['Acompanha cliques e conversões por','campanha em tempo real e simula','o tráfego de anúncios.'],['Laravel','Vue 3','MySQL']],
-  ['tabor-voice','TaborVoice','Avaliações de clientes',
-    ['Reúne avaliações de clientes e usa IA','para identificar temas recorrentes e','sugerir respostas.'],['Node.js','Express','Supabase']],
-  ['tabor-lane','Tabor Lane','Kanban',
-    ['Organiza o trabalho em quadros Kanban','e envia alertas quando um cartão muda','de coluna.'],['Lucee','ColdBox','PostgreSQL']],
-  ['book-tracker','Book Tracker','Leitura',
-    ['Organiza listas de leitura e registra o','progresso, as notas e os comentários','de cada livro.'],['Next.js','Node.js','PostgreSQL']],
-  ['arteira-shop','Arteira','Comércio eletrônico',
-    ['Loja de artesanato com catálogo,','controle de estoque e pagamentos','pelo Mercado Pago.'],['React','Flask','MongoDB']],
-  ['po-integration-example','Nexus Orders','Integração de sistemas',
-    ['Simula pedidos de compra e usa filas','para enviá-los a uma API GraphQL.'],['Angular','ASP.NET Core','RabbitMQ']],
-  ['php-oauth','PHP OAuth','Autenticação',
-    ['Demonstra como integrar provedores','de login em uma aplicação PHP com','Hybridauth.'],['PHP','Hybridauth','Docker']]
+const tabor = [
+  ['tabor-flow','TaborFlow','Project management',
+    ['Teams assign tasks and track deadlines','on a shared timeline. Each organization','has its own private workspace.'],['React','GraphQL','PostgreSQL'],'https://tabor-flow.dirrini.tech/'],
+  ['tabor-ads','TaborAds','Ad analytics',
+    ['Tracks clicks and conversions in real time.','Teams can simulate traffic to test how','campaigns appear on the dashboard.'],['Laravel','Vue 3','MySQL'],'https://tabor-ads.dirrini.tech/'],
+  ['tabor-voice','TaborVoice','Customer reviews',
+    ['Collects customer feedback and uses AI','to identify recurring themes and suggest','replies to reviews.'],['Node.js','Express','Supabase']],
+  ['tabor-lane','TaborLane','Kanban boards',
+    ['Organizes tasks on Kanban boards and','alerts the team when a card moves to','another column.'],['Lucee','ColdBox','PostgreSQL']]
 ];
+const moreProjects = [
+  ['arteira-shop','Arteira','E-commerce',
+    ['A storefront for handmade goods with','inventory tracking and checkout through','Mercado Pago.'],['React','Flask','MongoDB']],
+  ['book-tracker','Book Tracker','Reading',
+    ['Readers can build reading lists, track','their progress, and save ratings and','notes for each book.'],['Next.js','Node.js','PostgreSQL']],
+  ['po-integration-example','Nexus Orders','Systems integration',
+    ['Simulates purchase orders and queues','them in RabbitMQ for delivery to a','GraphQL API.'],['Angular','ASP.NET Core','RabbitMQ']],
+  ['php-oauth','PHP OAuth','Authentication',
+    ['Shows how to use Hybridauth to support','multiple sign-in providers in a PHP app.'],['PHP','Hybridauth','Docker']]
+];
+function liveSite([slug,title,,,,url]) {
+  const host = new URL(url).hostname;
+  const alt = `Visit ${title} at ${host}`;
+  svg(`${slug}-site`,420,74,alt,
+    box(0,0,420,74,19,blue)
+    + dot(38,37,22,panel,'opacity=".14"')
+    + group(38,37,`<circle r="12"/><ellipse rx="5.5" ry="12"/><path d="M-12 0h24"/>`,
+      'fill="none" stroke="#fff" stroke-width="1.8"')
+    + text(76,33,`Visit ${title}`,20,panel,700)
+    + text(76,54,host,15,'#e9f3ff',500)
+    + '<path d="M376 45l16-16m-16 0h16v16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
+  return `<a href="${url}"><img src="profile/${slug}-site.svg" alt="${alt}" width="400"></a>`;
+}
 function repoCard([slug,title,category,copy,technologies],index) {
   const w=420,h=232;
   let x=23;
@@ -210,7 +240,7 @@ function repoCard([slug,title,category,copy,technologies],index) {
     x += width+8;
     return shape;
   }).join('');
-  const alt = `${title} — ${copy.join(' ')} ${technologies.join(', ')}.`;
+  const alt = `${title} on GitHub · ${category}. ${copy.join(' ')} ${technologies.join(', ')}.`;
   svg(slug,w,h,alt,`${frame(w,h,22,index%3===0?'#f7faff':panel)}
 ${text(23,34,category.toUpperCase(),13,blue,700,'letter-spacing="1.05"')}
 ${text(394,34,String(index+1).padStart(2,'0'),15,blue,700,end)}
@@ -222,8 +252,8 @@ ${tags}`);
 }
 const buttons=[
   ['linkedin',linkedIn,'LinkedIn',111,'<path d="M4 8v10M4 4h.01M9 18V8m0 4c0-5 8-6 8 0v6" stroke-width="3"/>'],
-  ['site',site,'Portfólio',130,'<circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/>'],
-  ['projects',`${owner}?tab=repositories`,'Projetos',113,'<path d="M2 5h6l2 3h10v10H2z"/>']
+  ['site',site,'Portfolio',130,'<circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/>'],
+  ['projects',`${owner}?tab=repositories`,'Projects',113,'<path d="M2 5h6l2 3h10v10H2z"/>']
 ];
 function button([slug,url,label,w,icon],i) {
   const color = i===1?panel:blue;
@@ -237,25 +267,26 @@ function footer() {
     const path = offset=>`M0 ${base} Q110 ${base-offset} 220 ${base} T440 ${base} 660 ${base} 880 ${base} V117 H0Z`;
     return `<path fill="${color}" d="${path(amplitude)}" opacity=".34"><animate attributeName="d" dur="${period}s" values="${path(amplitude)};${path(-amplitude)};${path(amplitude)}" repeatCount="indefinite"/></path>`;
   };
-  svg('footer',880,116,'Obrigado pela visita',`<defs><linearGradient id="accent"><stop stop-color="#a2deff"/><stop offset="1" stop-color="#398afa"/></linearGradient></defs>
+  svg('footer',880,116,'Thanks for visiting',`<defs><linearGradient id="accent"><stop stop-color="#a2deff"/><stop offset="1" stop-color="#398afa"/></linearGradient></defs>
 ${frame(880,116,22,ice)}
 <clipPath id="clip">${box(1,1,878,114,22,navy)}</clipPath>
 <g clip-path="url(#clip)">${wave(78,37,'#89c1ff',13)}${wave(89,-31,'url(#accent)',8)}${wave(101,22,blue,11)}</g>
-${text(440,49,'Obrigado pela visita!',28,navy,700,middle)}`);
+${text(440,49,'Thanks for visiting!',28,navy,700,middle)}`);
 }
 const stack = [
-  ['Front-end','TypeScript','JavaScript','React','Next.js','Vue 3','Angular','Tailwind CSS'],
-  ['Back-end','ColdFusion','Lucee','ColdBox','PHP','Laravel','Node.js','Python','Flask'],
-  ['APIs e integrações','REST','SOAP','GraphQL','RabbitMQ','OAuth'],
-  ['Bancos de dados','Oracle','SQL Server','PostgreSQL','MySQL','MongoDB'],
-  ['Infraestrutura','Docker','Kubernetes','Nginx','AWS','Azure','GCP','GitHub Actions']
+  ['Frontend','TypeScript','JavaScript','HTML','CSS','React','Next.js','Vue 3','Angular','Tailwind CSS'],
+  ['Backend','ColdFusion','Lucee','ColdBox','PHP','Laravel','Node.js','Python','Flask'],
+  ['APIs and integrations','REST','SOAP','GraphQL','RabbitMQ','OAuth'],
+  ['Databases','Oracle','SQL Server','PostgreSQL','MySQL','MongoDB'],
+  ['Infrastructure and cloud','Linux','Windows','IIS','Apache','Nginx','Docker','Kubernetes','AWS','Azure','GCP','OCI'],
+  ['Developer tools','Git','GitHub','GitLab','Bitbucket','GitHub Actions']
 ];
 const center = (...lines) => `<p align="center">\n  ${lines.join('\n  ')}\n</p>`;
 const activity = [
-  ['stats','Contribuições, dias ativos, recorde diário e projetos públicos'],
-  ['languages','Participação média das linguagens nos projetos públicos, sem forks'],
-  ['calendar','Calendário de contribuições dos últimos 12 meses'],
-  ['city','Contribuições em 3D. A altura de cada coluna representa a atividade daquele dia.']
+  ['stats','Contributions, active days, busiest day, and public projects'],
+  ['languages','Average language share across public projects, excluding forks'],
+  ['calendar','Contribution calendar for the past 12 months'],
+  ['city','3D contribution chart. Taller columns represent more contributions on a given day.']
 ];
 
 for (const small of [true,false]) {hero(small);about(small);experience(small);}
@@ -263,22 +294,23 @@ footer();
 save('README.md',[
   picture('cover',heroAlt),
   center(...buttons.map(button)),
-  section('01','Sobre mim','whoami'),
+  section('01','About me','whoami'),
   picture('about',aboutAlt),
-  section('02','Experiência','cat experiencia.md'),
-  picture('experience','Aplicações corporativas, APIs e mensageria, modelagem de dados e otimização de consultas SQL.'),
-  section('03','Contribuições em games','ls games/'),
+  section('02','Experience','cat experience.md'),
+  picture('experience','Responsive web design with React and Next.js, REST API integrations, Windows and Linux servers, and CI/CD pipelines.'),
+  section('03','Gaming contributions','ls games/'),
   center(...contributions.map(contributionCard)),
-  section('04','Projetos em destaque','ls projetos/'),
-  center(...projects.slice(0,6).map(repoCard)),
-  section('05','Laboratório','ls laboratorio/'),
-  center(...projects.slice(6).map(repoCard)),
-  section('06','Tecnologias','cat stack.yml'),
-  center('<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=light&amp;perline=12" alt="Tecnologias usadas nos projetos, listadas a seguir">'),
+  section('04','Tabor Series · Ongoing','ls tabor/'),
+  center(...tabor.filter(project=>project[5]).map(liveSite)),
+  center(...tabor.map(repoCard)),
+  section('05','More projects','ls projects/'),
+  center(...moreProjects.map(repoCard)),
+  section('06','Technology stack','cat stack.yml'),
+  center('<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,vue,angular,tailwind,nodejs,php,laravel,py,flask,graphql,rabbitmq,postgres,mysql,mongodb,docker,kubernetes,nginx,aws,azure,gcp,githubactions&amp;theme=light&amp;perline=12" alt="Tools and technologies listed below">'),
   ...stack.map(([label,...items])=>`◆ **${label.toUpperCase()}**<br>\n${items.map(t=>`<kbd>${t}</kbd>`).join(' ')}`),
-  section('07','Atividade','git log --stat'),
+  section('07','GitHub activity','git log --stat'),
   ...activity.map(([file,alt])=>picture(file,alt)),
-  section('08','Contato','./contato'),
-  center('Quer conversar sobre um projeto ou uma integração?<br>',`<a href="${linkedIn}">LinkedIn</a> · <a href="${site}#contato">Contato pelo site</a> · <a href="${site}#projetos">Demonstrações</a>`),
-  '<img src="profile/footer.svg" width="100%" alt="Obrigado pela visita!">'
+  section('08','Contact','./contact'),
+  center('Have a web application or integration in mind?<br>',`<a href="${linkedIn}">LinkedIn</a> · <a href="${site}#contato">Get in touch</a> · <a href="${site}">Portfolio</a>`),
+  '<img src="profile/footer.svg" width="100%" alt="Thanks for visiting!">'
 ].join('\n\n'));

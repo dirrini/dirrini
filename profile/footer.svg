@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="880" height="116" viewBox="0 0 880 116">
-<title>Obrigado pela visita</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="880" height="116" viewBox="0 0 880 116">
+<title>Thanks for visiting</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -13,5 +13,5 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
 <rect x="0.75" y="0.75" width="878.5" height="114.5" rx="22" fill="#eaf2ff" stroke="#cbdaf4" stroke-width="1.5"/>
 <clipPath id="clip"><rect x="1" y="1" width="878" height="114" rx="22" fill="#071a3a" stroke="none" /></clipPath>
 <g clip-path="url(#clip)"><path fill="#89c1ff" d="M0 78 Q110 41 220 78 T440 78 660 78 880 78 V117 H0Z" opacity=".34"><animate attributeName="d" dur="13s" values="M0 78 Q110 41 220 78 T440 78 660 78 880 78 V117 H0Z;M0 78 Q110 115 220 78 T440 78 660 78 880 78 V117 H0Z;M0 78 Q110 41 220 78 T440 78 660 78 880 78 V117 H0Z" repeatCount="indefinite"/></path><path fill="url(#accent)" d="M0 89 Q110 120 220 89 T440 89 660 89 880 89 V117 H0Z" opacity=".34"><animate attributeName="d" dur="8s" values="M0 89 Q110 120 220 89 T440 89 660 89 880 89 V117 H0Z;M0 89 Q110 58 220 89 T440 89 660 89 880 89 V117 H0Z;M0 89 Q110 120 220 89 T440 89 660 89 880 89 V117 H0Z" repeatCount="indefinite"/></path><path fill="#0a58ff" d="M0 101 Q110 79 220 101 T440 101 660 101 880 101 V117 H0Z" opacity=".34"><animate attributeName="d" dur="11s" values="M0 101 Q110 79 220 101 T440 101 660 101 880 101 V117 H0Z;M0 101 Q110 123 220 101 T440 101 660 101 880 101 V117 H0Z;M0 101 Q110 79 220 101 T440 101 660 101 880 101 V117 H0Z" repeatCount="indefinite"/></path></g>
-<text x="440" y="49" font-size="28" fill="#071a3a" font-weight="700" text-anchor="middle">Obrigado pela visita!</text>
+<text x="440" y="49" font-size="28" fill="#071a3a" font-weight="700" text-anchor="middle">Thanks for visiting!</text>
 </svg>

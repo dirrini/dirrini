@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" width="130" height="40" viewBox="0 0 130 40">
-<title>Portfólio</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="130" height="40" viewBox="0 0 130 40">
+<title>Portfolio</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -9,5 +9,5 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
  .pulse{animation:blink 2s ease-in-out infinite}
 }
 </style>
-<rect x="0.75" y="0.75" width="128.5" height="38.5" rx="20" fill="#0a58ff" stroke="#cbdaf4" stroke-width="1.5"/><g transform="translate(12 9)" stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/></g><text x="77.5" y="25" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">Portfólio</text>
+<rect x="0.75" y="0.75" width="128.5" height="38.5" rx="20" fill="#0a58ff" stroke="#cbdaf4" stroke-width="1.5"/><g transform="translate(12 9)" stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><circle cx="11" cy="11" r="9"/><ellipse cx="11" cy="11" rx="4" ry="9"/><path d="M2 11h18"/></g><text x="77.5" y="25" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">Portfolio</text>
 </svg>
