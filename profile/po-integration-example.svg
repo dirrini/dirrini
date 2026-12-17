@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" lang="en-US" width="420" height="232" viewBox="0 0 420 232">
-<title>Nexus Orders on GitHub · Systems integration. Simulates purchase orders and queues them in RabbitMQ for delivery to a GraphQL API. Angular, ASP.NET Core, RabbitMQ.</title>
+<title>Nexus Orders on GitHub · Lab · Systems integration. Simulates purchase orders and queues them in RabbitMQ for delivery to a GraphQL API. Angular, ASP.NET Core, RabbitMQ.</title>
 <style>
 text{font-family:Manrope,"Segoe UI",Arial,sans-serif}
 text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif}
@@ -11,7 +11,7 @@ text[font-weight="750"],text[font-weight="700"]{font-family:"Space Grotesk","Seg
 </style>
 <rect x="0.75" y="0.75" width="418.5" height="230.5" rx="22" fill="#ffffff" stroke="#cbdaf4" stroke-width="1.5"/>
 <text x="23" y="34" font-size="13" fill="#0a58ff" font-weight="700" letter-spacing="1.05">SYSTEMS INTEGRATION</text>
-<text x="394" y="34" font-size="15" fill="#0a58ff" font-weight="700" text-anchor="end">03</text>
+<g transform="translate(288 13)" ><rect x="0" y="0" width="76" height="28" rx="14" fill="#eaf2ff" stroke="#cbdaf4" /><path d="M15 6h7m-6 0v6l-5 8q-.6 2 2 2h11q2.6 0 2-2l-5-8V6M14 16h9" fill="none" stroke="#0a58ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="33" y="19" font-size="14" fill="#0a58ff" font-weight="700" >Lab</text></g><text x="394" y="34" font-size="15" fill="#0a58ff" font-weight="700" text-anchor="end">03</text>
 <path d="M377 75l13-13m-12 0h12v12" fill="none" stroke="#0a58ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="22" y="76" font-size="30" fill="#071a3a" font-weight="750" letter-spacing="-.8">Nexus Orders</text>
 <text x="23" y="107" font-size="17" fill="#51627c" font-weight="400" >Simulates purchase orders and queues</text>

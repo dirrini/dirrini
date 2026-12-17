@@ -8,20 +8,13 @@
 
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-01-small.svg"><img src="profile/section-01.svg" width="100%" alt="01 / About me"></picture>
 
-<picture><source media="(max-width: 700px)" srcset="profile/about-small.svg"><img src="profile/about.svg" width="100%" alt="For over 20 years, I’ve built enterprise web applications with ColdFusion, Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and deploy applications to the cloud. I’m also a gaming enthusiast. I contribute to public PS5 projects including RetroArch and Padrino Store. FRONTEND · React, Next.js, Tailwind CSS. BACKEND · ColdFusion, Lucee, PHP, Node.js. DATABASES · Oracle, SQL Server, MySQL. CLOUD · AWS, Google Cloud, Azure, OCI."></picture>
+<picture><source media="(max-width: 700px)" srcset="profile/about-small.svg"><img src="profile/about.svg" width="100%" alt="God comes first in my life. My faith guides how I live and work. For over 20 years, I’ve built enterprise web applications with ColdFusion, Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and deploy applications to the cloud. I’m also a gaming enthusiast. I contribute to public PS5 projects. My fuel? Coffee. It’s a runtime dependency. FRONTEND · React, Vue 3, Next.js, Tailwind CSS. BACKEND · ColdFusion, Lucee, PHP, Node.js. DATABASES · Oracle, SQL Server, PostgreSQL, MySQL. CLOUD · AWS, Google Cloud, Azure, OCI."></picture>
 
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-02-small.svg"><img src="profile/section-02.svg" width="100%" alt="02 / Experience"></picture>
 
 <picture><source media="(max-width: 700px)" srcset="profile/experience-small.svg"><img src="profile/experience.svg" width="100%" alt="Responsive web design with React and Next.js, REST API integrations, Windows and Linux servers, and CI/CD pipelines."></picture>
 
-## <picture><source media="(max-width: 700px)" srcset="profile/section-03-small.svg"><img src="profile/section-03.svg" width="100%" alt="03 / Gaming contributions"></picture>
-
-<p align="center">
-  <a href="https://github.com/mihawk-99/PS5_RetroArch/pull/122"><img src="profile/retroarch.svg" alt="RetroArch for PS5 · Emulation. I enabled on-screen achievement alerts and bundled the fonts and icons they use during gameplay. PR #122 · Merged." width="400"></a>
-  <a href="https://github.com/B4ckd0orl/Padrino-Store/pull/5"><img src="profile/padrino.svg" alt="Padrino Store · Jailbroken PS5 consoles. I proposed restoring download progress after a restart, even when the original queue entry is missing. PR #5 · Submitted." width="400"></a>
-</p>
-
-## <picture><source media="(max-width: 700px)" srcset="profile/section-04-small.svg"><img src="profile/section-04.svg" width="100%" alt="04 / Tabor Series · Ongoing"></picture>
+## <picture><source media="(max-width: 700px)" srcset="profile/section-03-small.svg"><img src="profile/section-03.svg" width="100%" alt="03 / Tabor Series · Ongoing"></picture>
 
 <p align="center">
   <a href="https://tabor-flow.dirrini.tech/"><img src="profile/tabor-flow-site.svg" alt="Visit TaborFlow at tabor-flow.dirrini.tech" width="400"></a>
@@ -35,13 +28,20 @@
   <a href="https://github.com/dirrini/tabor-lane"><img src="profile/tabor-lane.svg" alt="TaborLane on GitHub · Kanban boards. Organizes tasks on Kanban boards and alerts the team when a card moves to another column. Lucee, ColdBox, PostgreSQL." width="400"></a>
 </p>
 
+## <picture><source media="(max-width: 700px)" srcset="profile/section-04-small.svg"><img src="profile/section-04.svg" width="100%" alt="04 / Gaming contributions"></picture>
+
+<p align="center">
+  <a href="https://github.com/mihawk-99/PS5_RetroArch/pull/122"><img src="profile/retroarch.svg" alt="RetroArch for PS5 · Emulation. I enabled on-screen achievement alerts and bundled the fonts and icons they use during gameplay. PR #122 · Merged." width="400"></a>
+  <a href="https://github.com/B4ckd0orl/Padrino-Store/pull/5"><img src="profile/padrino.svg" alt="Padrino Store · Jailbroken PS5 consoles. I proposed restoring download progress after a restart, even when the original queue entry is missing. PR #5 · Submitted." width="400"></a>
+</p>
+
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-05-small.svg"><img src="profile/section-05.svg" width="100%" alt="05 / More projects"></picture>
 
 <p align="center">
   <a href="https://github.com/dirrini/arteira-shop"><img src="profile/arteira-shop.svg" alt="Arteira on GitHub · E-commerce. A storefront for handmade goods with inventory tracking and checkout through Mercado Pago. React, Flask, MongoDB." width="400"></a>
   <a href="https://github.com/dirrini/book-tracker"><img src="profile/book-tracker.svg" alt="Book Tracker on GitHub · Reading. Readers can build reading lists, track their progress, and save ratings and notes for each book. Next.js, Node.js, PostgreSQL." width="400"></a>
-  <a href="https://github.com/dirrini/po-integration-example"><img src="profile/po-integration-example.svg" alt="Nexus Orders on GitHub · Systems integration. Simulates purchase orders and queues them in RabbitMQ for delivery to a GraphQL API. Angular, ASP.NET Core, RabbitMQ." width="400"></a>
-  <a href="https://github.com/dirrini/php-oauth"><img src="profile/php-oauth.svg" alt="PHP OAuth on GitHub · Authentication. Shows how to use Hybridauth to support multiple sign-in providers in a PHP app. PHP, Hybridauth, Docker." width="400"></a>
+  <a href="https://github.com/dirrini/po-integration-example"><img src="profile/po-integration-example.svg" alt="Nexus Orders on GitHub · Lab · Systems integration. Simulates purchase orders and queues them in RabbitMQ for delivery to a GraphQL API. Angular, ASP.NET Core, RabbitMQ." width="400"></a>
+  <a href="https://github.com/dirrini/php-oauth"><img src="profile/php-oauth.svg" alt="PHP OAuth on GitHub · Lab · Authentication. Shows how to use Hybridauth to support multiple sign-in providers in a PHP app. PHP, Hybridauth, Docker." width="400"></a>
 </p>
 
 ## <picture><source media="(max-width: 700px)" srcset="profile/section-06-small.svg"><img src="profile/section-06.svg" width="100%" alt="06 / Technology stack"></picture>

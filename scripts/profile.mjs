@@ -102,17 +102,16 @@ const bio = [
   'Lucee, PHP, and JavaScript. I design REST APIs, tune SQL queries, and',
   'deploy applications to the cloud.'
 ];
-const interests = [
-  'I’m also a gaming enthusiast. I contribute to public PS5 projects',
-  'including RetroArch and Padrino Store.'
-];
+const faith = ['God comes first in my life.', 'My faith guides how I live and work.'];
+const gaming = ['I’m also a gaming enthusiast.', 'I contribute to public PS5 projects.'];
+const coffee = 'My fuel? Coffee. It’s a runtime dependency.';
 const skills = [
-  ['FRONTEND','React, Next.js, Tailwind CSS'],
+  ['FRONTEND','React, Vue 3, Next.js, Tailwind CSS'],
   ['BACKEND','ColdFusion, Lucee, PHP, Node.js'],
-  ['DATABASES','Oracle, SQL Server, MySQL'],
+  ['DATABASES','Oracle, SQL Server, PostgreSQL, MySQL'],
   ['CLOUD','AWS, Google Cloud, Azure, OCI']
 ];
-const aboutAlt = [...bio,...interests,...skills.map(([label,items])=>`${label} · ${items}.`)].join(' ');
+const aboutAlt = [...faith,...bio,...gaming,coffee,...skills.map(([label,items])=>`${label} · ${items}.`)].join(' ');
 function about(small) {
   const w=small?460:880, x=small?24:35;
   const work = small ? [
@@ -122,20 +121,23 @@ function about(small) {
     'SQL queries, and deploy applications',
     'to the cloud.'
   ] : bio;
-  const games = small ? [
-    'I’m also a gaming enthusiast. I contribute to',
-    'public PS5 projects including RetroArch',
-    'and Padrino Store.'
-  ] : interests;
-  const description = [...work,...games];
-  if (description.join(' ') !== [...bio,...interests].join(' ')) throw Error('About text differs across screen sizes.');
-  const rule = (small ? 50 : 56) + description.length * 29;
+  if (work.join(' ') !== bio.join(' ')) throw Error('About text differs across screen sizes.');
+  const size = small ? 17 : 20;
+  let y = small ? 38 : 43;
+  function paragraph(lines, color, weight = 500) {
+    const content = lines.map((s,i)=>text(x,y+29*i,s,size,color,weight)).join('\n');
+    y += 29*lines.length + 12;
+    return content;
+  }
+  const intro = paragraph(small ? faith : [faith.join(' ')],blue,700)
+    + paragraph(work,navy)
+    + paragraph(small ? gaming : [gaming.join(' ')],navy);
+  const cup = group(x,y-18,
+    '<path d="M2 7h15v6a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6zM17 8h2a3 3 0 0 1 0 6h-2M6 4V1M10 4V1M14 4V1M1 22h18" fill="none" stroke="#0a58ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>');
+  const rule = y + 30;
   const h = rule + (small ? 190 : 165);
   svg('about'+(small?'-small':''),w,h,aboutAlt,frame(w,h,24,'#f7faff')
-    + description.map((s,i)=>{
-      const personal = i >= work.length;
-      return text(x,(small?38:43)+i*29+(personal?10:0),s,small?17:20,personal?blue:navy,500);
-    }).join('\n')
+    + intro + cup + text(x+33,y,coffee,size,blue,500)
     +box(x,rule,w-x*2,1,0,edge)+box(x,rule-1,62,3,1.5,blue)
     +skills.map(([a,b],i)=>{
       const y=rule+(small?40:37)+i*(small?39:33);
@@ -230,8 +232,15 @@ function liveSite([slug,title,,,,url]) {
     + '<path d="M376 45l16-16m-16 0h16v16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
   return `<a href="${url}"><img src="profile/${slug}-site.svg" alt="${alt}" width="400"></a>`;
 }
+function labBadge() {
+  return group(288,13,
+    box(0,0,76,28,14,ice,edge)
+    + '<path d="M15 6h7m-6 0v6l-5 8q-.6 2 2 2h11q2.6 0 2-2l-5-8V6M14 16h9" fill="none" stroke="#0a58ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    + text(33,19,'Lab',14,blue,700));
+}
 function repoCard([slug,title,category,copy,technologies],index) {
   const w=420,h=232;
+  const isLab = ['po-integration-example','php-oauth'].includes(slug);
   let x=23;
   const tags = technologies.map(s=>{
     const width = Math.ceil(s.length*8.25+24);
@@ -240,10 +249,10 @@ function repoCard([slug,title,category,copy,technologies],index) {
     x += width+8;
     return shape;
   }).join('');
-  const alt = `${title} on GitHub · ${category}. ${copy.join(' ')} ${technologies.join(', ')}.`;
+  const alt = `${title} on GitHub · ${isLab ? 'Lab · ' : ''}${category}. ${copy.join(' ')} ${technologies.join(', ')}.`;
   svg(slug,w,h,alt,`${frame(w,h,22,index%3===0?'#f7faff':panel)}
 ${text(23,34,category.toUpperCase(),13,blue,700,'letter-spacing="1.05"')}
-${text(394,34,String(index+1).padStart(2,'0'),15,blue,700,end)}
+${isLab ? labBadge() : ''}${text(394,34,String(index+1).padStart(2,'0'),15,blue,700,end)}
 <path d="M377 75l13-13m-12 0h12v12" fill="none" stroke="${blue}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 ${text(22,76,title,30,navy,750,'letter-spacing="-.8"')}
 ${copy.map((line,i)=>text(23,107+i*23,line,17,gray)).join('\n')}
@@ -298,11 +307,11 @@ save('README.md',[
   picture('about',aboutAlt),
   section('02','Experience','cat experience.md'),
   picture('experience','Responsive web design with React and Next.js, REST API integrations, Windows and Linux servers, and CI/CD pipelines.'),
-  section('03','Gaming contributions','ls games/'),
-  center(...contributions.map(contributionCard)),
-  section('04','Tabor Series · Ongoing','ls tabor/'),
+  section('03','Tabor Series · Ongoing','ls tabor/'),
   center(...tabor.filter(project=>project[5]).map(liveSite)),
   center(...tabor.map(repoCard)),
+  section('04','Gaming contributions','ls games/'),
+  center(...contributions.map(contributionCard)),
   section('05','More projects','ls projects/'),
   center(...moreProjects.map(repoCard)),
   section('06','Technology stack','cat stack.yml'),
