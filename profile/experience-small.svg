@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="460" height="409" viewBox="0 0 460 409">
+<title>Sistemas corporativos, APIs, mensageria e SQL</title>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif}
+.mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes blink{50%{opacity:.18}}
+ @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+ .cursor{animation:blink 1.45s ease-in-out infinite}
+ .reveal{animation:appear .55s ease-out both}
+}
+</style>
+<g transform="translate(0 0)" ><rect x="0.5" y="0.5" width="459" height="128" rx="14" fill="#11131b" stroke="#2a2e42" /><rect x="12" y="0" width="436" height="3" rx="1.5" fill="#b297ff" stroke="none" /><circle cx="45" cy="61" r="23" fill="#b297ff" opacity=".10"/><g transform="translate(30 46)" ><path d="M2 5h26v21H2zM2 11h26M7 8h.2M11 8h.2M7 16h6m-6 5h12" fill="none" stroke="#b297ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="89" y="29" font-size="13" fill="#b297ff" font-weight="700" class="mono" letter-spacing=".8">APLICAÇÕES WEB</text><text x="89" y="57" font-size="21" fill="#f1f3fc" font-weight="700" >Sistemas corporativos</text><text x="89" y="84" font-size="17" fill="#bfc4d8" font-weight="400" >Crio interfaces para gerenciar</text><text x="89" y="107" font-size="17" fill="#bfc4d8" font-weight="400" >tarefas, prazos e equipes.</text></g>
+<g transform="translate(0 140)" ><rect x="0.5" y="0.5" width="459" height="128" rx="14" fill="#11131b" stroke="#2a2e42" /><rect x="12" y="0" width="436" height="3" rx="1.5" fill="#43dff1" stroke="none" /><circle cx="45" cy="61" r="23" fill="#43dff1" opacity=".10"/><g transform="translate(30 46)" ><path d="M11 8l-8 7 8 7m8-14 8 7-8 7M17 4l-4 22" fill="none" stroke="#43dff1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="89" y="29" font-size="13" fill="#43dff1" font-weight="700" class="mono" letter-spacing=".8">INTEGRAÇÕES</text><text x="89" y="57" font-size="21" fill="#f1f3fc" font-weight="700" >APIs e mensageria</text><text x="89" y="84" font-size="17" fill="#bfc4d8" font-weight="400" >Integro sistemas com REST,</text><text x="89" y="107" font-size="17" fill="#bfc4d8" font-weight="400" >SOAP, GraphQL e filas.</text></g>
+<g transform="translate(0 280)" ><rect x="0.5" y="0.5" width="459" height="128" rx="14" fill="#11131b" stroke="#2a2e42" /><rect x="12" y="0" width="436" height="3" rx="1.5" fill="#61e6a7" stroke="none" /><circle cx="45" cy="61" r="23" fill="#61e6a7" opacity=".10"/><g transform="translate(30 46)" ><path d="M3 7a12 4 0 1 0 24 0a12 4 0 1 0-24 0v16a12 4 0 0 0 24 0V7M3 15a12 4 0 0 0 24 0" fill="none" stroke="#61e6a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="89" y="29" font-size="13" fill="#61e6a7" font-weight="700" class="mono" letter-spacing=".8">BANCO DE DADOS</text><text x="89" y="57" font-size="21" fill="#f1f3fc" font-weight="700" >Modelagem e SQL</text><text x="89" y="84" font-size="17" fill="#bfc4d8" font-weight="400" >Modelo bancos de dados e</text><text x="89" y="107" font-size="17" fill="#bfc4d8" font-weight="400" >otimizo consultas SQL.</text></g>
+</svg>

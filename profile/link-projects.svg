@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="113" height="34" viewBox="0 0 113 34">
+<title>Projetos</title>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif}
+.mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes blink{50%{opacity:.18}}
+ @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+ .cursor{animation:blink 1.45s ease-in-out infinite}
+ .reveal{animation:appear .55s ease-out both}
+}
+</style>
+<rect x="0.5" y="0.5" width="112" height="33" rx="5" fill="#11131b" stroke="#2a2e42" /><g transform="translate(10 6)" stroke="#43dff1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 5h6l2 3h10v10H2z"/></g><text x="69" y="22" font-size="13" fill="#f1f3fc" font-weight="700" class="mono" text-anchor="middle" letter-spacing=".65">PROJETOS</text>
+</svg>

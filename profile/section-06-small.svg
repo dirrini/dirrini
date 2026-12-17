@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="500" height="46" viewBox="0 0 500 46">
+<title>06 / Atividade</title>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif}
+.mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes blink{50%{opacity:.18}}
+ @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+ .cursor{animation:blink 1.45s ease-in-out infinite}
+ .reveal{animation:appear .55s ease-out both}
+}
+</style>
+<rect x="0.5" y="0.5" width="499" height="45" rx="10" fill="#11131b" stroke="#2a2e42" /><rect x="0" y="12" width="4" height="22" rx="2" fill="#b297ff" stroke="none" /><text x="17" y="28" font-size="15" fill="#b297ff" font-weight="700" class="mono" >06</text><text class="mono" x="53" y="28" font-size="16" font-weight="600"><tspan fill="#61e6a7">~</tspan><tspan fill="#43dff1">$ </tspan><tspan fill="#f1f3fc">git log --stat</tspan><tspan class="cursor" fill="#b297ff"> ▌</tspan></text><text x="481" y="27" font-size="13" fill="#bfc4d8" font-weight="600" class="mono" text-anchor="end" letter-spacing="1.2">ATIVIDADE</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="420" height="232" viewBox="0 0 420 232">
+<title>Nexus Orders — Simula pedidos de compra e usa filas para enviá-los a uma API GraphQL. Angular, ASP.NET Core, RabbitMQ.</title>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif}
+.mono{font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes blink{50%{opacity:.18}}
+ @keyframes appear{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+ .cursor{animation:blink 1.45s ease-in-out infinite}
+ .reveal{animation:appear .55s ease-out both}
+}
+</style>
+<defs><radialGradient id="tint" cx=".03" cy=".01" r=".87"><stop stop-color="#b297ff" stop-opacity=".13"/><stop offset="1" stop-color="#b297ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="0.5" y="0.5" width="419" height="231" rx="14" fill="#11131b" stroke="#2a2e42" /><rect x="1" y="1" width="418" height="230" rx="14" fill="url(#tint)" stroke="none" />
+<text x="23" y="34" font-size="13" fill="#b297ff" font-weight="700" class="mono" letter-spacing="1.1">INTEGRAÇÃO DE SISTEMAS</text>
+<rect x="305" y="15" width="94" height="24" rx="12" fill="#153027" stroke="#204939" /><circle cx="318" cy="27" r="3" fill="#61e6a7" /><text x="327" y="31" font-size="11.5" fill="#61e6a7" font-weight="700" class="mono" letter-spacing=".8">PÚBLICO</text>
+<path d="M377 75l13-13m-12 0h12v12" fill="none" stroke="#b297ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22" y="76" font-size="30" fill="#f1f3fc" font-weight="750" letter-spacing="-.8">Nexus Orders</text>
+<text x="23" y="107" font-size="17" fill="#bfc4d8" font-weight="400" >Simula pedidos de compra e usa filas</text>
+<text x="23" y="130" font-size="17" fill="#bfc4d8" font-weight="400" >para enviá-los a uma API GraphQL.</text>
+<rect x="23" y="184" width="82" height="27" rx="13.5" fill="#b297ff" stroke="#b297ff" fill-opacity=".09" stroke-opacity=".42"/><text x="64" y="202.5" font-size="13" fill="#b297ff" font-weight="600" class="mono" text-anchor="middle">Angular</text><rect x="113" y="184" width="123" height="27" rx="13.5" fill="#b297ff" stroke="#b297ff" fill-opacity=".09" stroke-opacity=".42"/><text x="174.5" y="202.5" font-size="13" fill="#b297ff" font-weight="600" class="mono" text-anchor="middle">ASP.NET Core</text><rect x="244" y="184" width="90" height="27" rx="13.5" fill="#b297ff" stroke="#b297ff" fill-opacity=".09" stroke-opacity=".42"/><text x="289" y="202.5" font-size="13" fill="#b297ff" font-weight="600" class="mono" text-anchor="middle">RabbitMQ</text>
+</svg>
